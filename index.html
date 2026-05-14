@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Transform Play - 画像変換アプリ</title>
+  <meta name="description" content="画像のフォーマット変換、サイズ調整、フィルター適用などをブラウザ内で簡単に行える画像変換ツール。プライバシー第一。">
+  <meta name="theme-color" content="#1a1a2e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="icon-192.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🔄 Transform Play</h1>
+      <p class="subtitle">画像変換をシンプルに</p>
+    </header>
+
+    <main>
+      <!-- File Input -->
+      <section class="input-section">
+        <label for="file-input" class="file-label">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 24h6l3.708-10H15V4h-2v2H8V4H6v2H4v10h6zM6 4h12v2H6V4zm0 16h12v2H6V20z"/></svg>
+          <span>画像を選択またはドラッグ&amp;ドロップ</span>
+          <input type="file" id="file-input" accept="image/*" aria-label="画像ファイルを選択">
+        </label>
+        <div id="drag-overlay" class="drag-overlay">
+          <div>ここにドラッグ&amp;ドロップ</div>
+        </div>
+      </section>
+
+      <!-- Preview & Controls -->
+      <section class="preview-section" id="preview-section" aria-hidden="true">
+        <div class="preview-controls">
+          <button id="reset-btn" class="btn secondary" aria-label="リセット">リセット</button>
+          <button id="download-btn" class="btn primary" aria-label="ダウンロード" disabled>ダウンロード</button>
+        </div>
+        <div class="preview-wrapper">
+          <img id="preview-img" alt="プレビュー画像" src="" />
+        </div>
+        <div class="transform-options">
+          <div class="option-group">
+            <label for="format-select">フォーマット:</label>
+            <select id="format-select">
+              <option value="png">PNG</option>
+              <option value="jpeg">JPEG</option>
+              <option value="webp">WebP</option>
+              <option value="bmp">BMP</option>
+            </select>
+          </div>
+          <div class="option-group">
+            <label for="quality-slider">品質:</label>
+            <input type="range" id="quality-slider" min="1" max="100" value="90">
+            <span id="quality-value">90%</span>
+          </div>
+          <div class="option-group">
+            <label for="width-input">幅 (px):</label>
+            <input type="number" id="width-input" min="1" value="0">
+          </div>
+          <div class="option-group">
+            <label for="height-input">高さ (px):</label>
+            <input type="number" id="height-input" min="1" value="0">
+          </div>
+          <div class="option-group">
+            <label><input type="checkbox" id="keep-aspect">アスペクト比を維持</label>
+          </div>
+          <div class="option-group">
+            <label for="filter-select">フィルター:</label>
+            <select id="filter-select">
+              <option value="none">なし</option>
+              <option value="grayscale">グレースケール</option>
+              <option value="sepia">セピア</option>
+              <option value="invert">反転</option>
+              <option value="blur">ブラー</option>
+              <option value="sharpen">シャープ</option>
+            </select>
+          </div>
+          <div class="option-group">
+            <label for="filter-intensity">強度:</label>
+            <input type="range" id="filter-intensity" min="0" max="100" value="0">
+            <span id="filter-value">0</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Donation Section -->
+      <section class="donation-section" aria-label="サポート">
+        <p>このツールがお役に立ちましたか？ 開発者にコーヒーをおごる ☕</p>
+        <div class="donation-buttons">
+          <a href="https://ko-fi.com/" target="_blank" rel="noopener noreferrer" class="donate-btn kofi" aria-label="Ko-fiでサポート">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.881 8.948c-.773-4.085-4.859-4.593-4.859-4.593H.723c-.604 0-.679.798-.679.798s-.082 7.324-.022 11.822c.164 2.424 2.586 2.672 2.586 2.672s8.267-.023 11.966-.049c2.438-.426 2.683-2.566 2.658-3.734 4.353.108 5.648-3.667 4.649-6.916zm-8.375 4.653c-.116.273-.358.524-.68.645-.326.119-.69.15-1.075.15H6.278c-.478 0-.886-.159-1.166-.441-.282-.283-.42-.666-.42-1.067V8.859h14.09c.262.003.449.042.619.118.337.148.523.428.523.788v1.078c0 .43-.278.758-.668.878-.258.081-.53.115-.776.115H14.43c.064.226.084.467.038.715.003.003.038.161.038.161z"/></svg>
+            Ko-fiでサポート
+          </a>
+          <a href="https://www.buymeacoffee.com/" target="_blank" rel="noopener noreferrer" class="donate-btn bmc" aria-label="Buy Me a Coffeeでサポート">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 21V19H20V21H2ZM20 8V5H22V11C22 11.83 21.5 12.5 20.67 12.83C19.84 13.17 19 13 18.5 12.5L16.92 10.92L15.5 12.34L13.42 10.26L15.17 8.5L13 6.33L14.42 4.92L17.33 7.83L19 8H20ZM2 10V8H9V10H2ZM2 15V13H13V15H2Z"/></svg>
+            Buy Me a Coffee
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>すべてブラウザ内で完結。プライバシー保護。</p>
+      <p class="copyright">&copy; <span id="year"></span> Transform Play</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
